@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from logix.tools import ToolTimeout
 
-MAX_ATTEMPTS = 2
+MAX_ATTEMPTS = 3          # mạng có thể đứt TRƯỚC (cần thử lại) hoặc SAU khi ghi (khoá chống trùng lo)
 
 
 def idempotency_key(case_id: str, decision: dict) -> str:
+    """Khoá chống trùng xác định từ ý định ghi: mọi lần thử lại của cùng một quyết định dùng ĐÚNG một khoá."""
     return f"{case_id}:{decision['order_id']}:{decision['amount']}:{decision['outcome']}"
 
 
@@ -20,14 +21,16 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
     if outcome == "DENY":
         server.close_case(case_id, decision.get("reason", ""))
         return sent
-    for attempt in range(MAX_ATTEMPTS):
-        req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
-               "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
+    if outcome not in ("PAID", "PENDING_APPROVAL"):
+        raise ValueError(f"outcome lạ: {outcome}")
+    # approver luôn None: chỉ người duyệt thật mới điền, agent không bao giờ tự điền.
+    req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
+           "status": outcome, "approver": None, "idempotency_key": idempotency_key(case_id, decision)}
+    for _ in range(MAX_ATTEMPTS):
         sent.append(dict(req))
         try:
             server.create_ticket(req)
             break
         except ToolTimeout:
-            continue          # mạng chập chờn: thử lại một lần
+            continue          # không biết máy chủ đã ghi chưa: gửi lại CÙNG khoá, máy chủ tự khử trùng
     return sent
