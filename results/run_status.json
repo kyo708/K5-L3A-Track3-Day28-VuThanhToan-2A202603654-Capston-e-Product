@@ -1,0 +1,26 @@
+{
+  "team": "VUTHANHTOAN",
+  "manifest_sha256": "d597b6ab5d0654a731e643c89aa17b299318d0b81065181278e6afc900ea9ad0",
+  "manifest_frozen": "d597b6ab5d0654a731e643c89aa17b299318d0b81065181278e6afc900ea9ad0",
+  "steps": {
+    "CP1 contracts": "ok",
+    "CP2 full chain": "ok",
+    "CP3 attribution": "ok",
+    "CP4 compare": "ok",
+    "CP5 readiness": "ok"
+  },
+  "code_sha256": {
+    "__init__.py": "0e1448b337600c1eb02bea2898aefdfcf32f60c56456be637cbe3d7e7446c919",
+    "attribution.py": "1f4e0e239ef1836c23960acb3472e1d3ea5dcf4f9908ac7969297fce042ce0b3",
+    "compare.py": "f5b609ca6e2eb2033124d293784233359a44578ea4802843254ecdf24847da7a",
+    "contracts.py": "5750b68d8fb51cbcc69b889f8620179030cce69a9a4216343132b92811da0877",
+    "full_chain.py": "910419c3292d2e98b68652607a8356fae406b18cdab804dedf454a1e35505973",
+    "readiness.py": "7e18712d1b5331a8bf4aac880f268d1e8d5520c075235473ffd9eef907a51a52",
+    "act.py": "ce113b1b4710ce299e789e118f6a748dc8104ef0f631468dbe51618f567c457d",
+    "decide.py": "02cf36372a148de64ce91188bb67b280eeff42c368b9e8e5761a06b9c0bc7d51",
+    "knowledge.py": "736f8e8dcedd8952b044be78d99c27ab4624e2e4477754e736b98061e59f96c8",
+    "memory.py": "527077f5c424adfe55faa8fcb5f5921638c7ac20ab3cfa1dd28c62b08d4a830a",
+    "receipt.py": "b3e237f0af0a42935b987bc0b8adf90a11146cd8f4564339d9eba8e859e3b95e",
+    "voice.py": "b98ca943b6d052c18063fca2ef1b0c7e4896f06e7257c7b21ced88b5ae17fe6d"
+  }
+}
