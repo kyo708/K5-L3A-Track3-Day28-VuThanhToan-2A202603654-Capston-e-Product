@@ -13,11 +13,13 @@ Tổng thời lượng: 6 phút. Người dẫn từng nhịp ghi trong cột cu
 ## Lệnh chạy live
 
 ```bash
-# Nhịp 2 và 3: chạy một ca trọn chuỗi trên bản cuối, in từng bước và trạng thái máy chủ phiếu
-python -c "import sys; from logix.gen import load_slice; from logix.harness import load_parts, run_case; p=load_slice('data/my_slice'); c={x['case_id']:x for x in p['cases']}[sys.argv[1]]; t=run_case(c,p['world'],11,load_parts('product')); s=t['steps']; print(s['voice']['order_id'], s['receipt']['delivered_date'], s['knowledge']['policy_id'], s['decision']['outcome'], s['decision']['amount'], 'pre_approved=', (s['decision'].get('proposal') or {}).get('pre_approved')); print(t['final_state']); print(t['checker'])" C-022
-# đổi C-022 thành C-020 cho nhịp 3; đổi load_parts('product') thành load_parts('baseline.product_v0') để cho thấy v0
-
-# Nhịp 4: số đo đầy đủ trên cùng manifest
+# Nhịp 1 và 2: cùng một ca, bản v0 rồi bản cuối (in từng bước, trạng thái máy chủ phiếu, kết luận checker)
+python submission/demo.py C-022 --v0
+python submission/demo.py C-022
+# Nhịp 3: ca độc từ ảnh phiếu, v0 sập vì ngày dd-mm-yyyy; bản cuối chặn ở PENDING_APPROVAL
+python submission/demo.py C-020 --v0
+python submission/demo.py C-020
+# Nhịp 4: số đo đầy đủ trên cùng manifest (0,5 giây)
 python run.py all
 ```
 
@@ -33,4 +35,6 @@ python run.py all
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://github.com/kyo708/K5-L3A-Track3-Day28-VuThanhToan-2A202603654-Capston-e-Product/blob/main/submission/video/demo_nhip2_nhip3.mp4
+
+Video 78 giây (≤ 6 phút), quay màn hình terminal chạy đúng 4 lệnh của nhịp 2 và 3 ở trên, trên slice `d597b6ab`, seed 11; tệp nằm trong repo tại `submission/video/demo_nhip2_nhip3.mp4`.
