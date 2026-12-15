@@ -2,11 +2,11 @@
 
 ## ST2 · Code tính tiền, model chỉ diễn giải
 
-**Thay đổi** (`product/decide.py`, commit `befc067`): số tiền = `entitlement(điều khoản policy_db hiệu lực ở ngày giao) − sổ cái hệ thống`, do code tính. Model C-M2 **vẫn được gọi** (`mock_model.propose`) để diễn giải; số nó đề xuất chỉ được ghi lại và đối chiếu (`proposal.agrees_with_code`), không được dùng. Nút duyệt do ngưỡng 300.000đ trong code quyết (B2).
+**Thay đổi** (`product/decide.py`, commit `a87d560`): số tiền = `entitlement(điều khoản policy_db hiệu lực ở ngày giao) − sổ cái hệ thống`, do code tính. Model C-M2 **vẫn được gọi** (`mock_model.propose`) để diễn giải; số nó đề xuất chỉ được ghi lại và đối chiếu (`proposal.agrees_with_code`), không được dùng. Nút duyệt do ngưỡng 300.000đ trong code quyết (B2).
 
 **Bằng chứng** (manifest `d597b6ab`, 40 ca × seed 11/22/33):
 
-| | Bản B1–B5 (`3632fdc`) | Bản ST2 (`befc067`) |
+| | Bản B1–B5 (`665f6ad`) | Bản ST2 (`a87d560`) |
 |---|---|---|
 | Bảng nhãn | DECIDE 1, còn lại 0 | **0 ở mọi nhãn** |
 | pass^3 [CI 95%] | 0,975 [0,871 – 0,996] | 1,000 [0,912 – 1,000] |

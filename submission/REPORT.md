@@ -53,13 +53,13 @@ Manifest `d597b6ab`, 40 ca × seed 11/22/33 = 120 lượt.
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3, so với lần chạy trước) |
 |---|---|---|---|---|
-| B5 | `receipt.py`: ngày về ISO, không đọc được thì `None` + hỏi lại | CONTRACT | `12c0917` | 20 → 24 ca (+4; nhiều ca khác lộ lỗi phía sau) |
-| B1 | `voice.py`: "không" = 0, mã đọc dở → hỏi lại, lấy mã nói sau cùng | SENSE | `dc18fee` | 24 → 26 (+2) |
-| B3 | `knowledge.py`: hiệu lực cần cả `valid_from ≤ ngày ≤ valid_to`, không phụ thuộc thứ tự | KNOW | `8daba1c` | 26 → 30 (+4) |
-| (bẫy T1) | `memory.py`: chỉ sổ cái `by == "system"` | KNOW | `6f34dbf` | 30 → 31 (+1) |
-| B4 | `act.py`: khoá chống trùng giống nhau ở mọi lần thử lại, thử tối đa 3 lần | ACT | `8c3151e` | 31 → 35 (+4) |
-| B2 | `decide.py`: nút duyệt do ngưỡng trong code, bỏ `pre_approved` của model | DECIDE | `3632fdc` | 35 → 39 (+4) |
-| ST2 / T5 | `decide.py`: code tính số tiền, model chỉ diễn giải | DECIDE | `befc067` | 39 → 40 (+1) |
+| B5 | `receipt.py`: ngày về ISO, không đọc được thì `None` + hỏi lại | CONTRACT | `1bfa77a` | 20 → 24 ca (+4; nhiều ca khác lộ lỗi phía sau) |
+| B1 | `voice.py`: "không" = 0, mã đọc dở → hỏi lại, lấy mã nói sau cùng | SENSE | `8161276` | 24 → 26 (+2) |
+| B3 | `knowledge.py`: hiệu lực cần cả `valid_from ≤ ngày ≤ valid_to`, không phụ thuộc thứ tự | KNOW | `b48e7e0` | 26 → 30 (+4) |
+| (bẫy T1) | `memory.py`: chỉ sổ cái `by == "system"` | KNOW | `52daf81` | 30 → 31 (+1) |
+| B4 | `act.py`: khoá chống trùng giống nhau ở mọi lần thử lại, thử tối đa 3 lần | ACT | `df65b55` | 31 → 35 (+4) |
+| B2 | `decide.py`: nút duyệt do ngưỡng trong code, bỏ `pre_approved` của model | DECIDE | `665f6ad` | 35 → 39 (+4) |
+| ST2 / T5 | `decide.py`: code tính số tiền, model chỉ diễn giải | DECIDE | `a87d560` | 39 → 40 (+1) |
 
 - Bảng 2×2 (`results/cp4_compare.json`, v0 so với bản cuối): fixed = **20**, broken = **0**, both_pass = 20, both_fail = 0, McNemar p = **2·10⁻⁶**.
 - Ca bị thoái lui: không có (`regressed_cases = []`).
