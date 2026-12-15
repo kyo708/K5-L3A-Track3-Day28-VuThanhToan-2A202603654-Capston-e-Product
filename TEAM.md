@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Vũ Thành Toàn (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): VUTHANHTOAN
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Vũ Thành Toàn | 202603654 | P1, P2, P3, P4, P5 | Làm toàn bộ: contracts, full_chain, attribution, compare, readiness, sửa B1–B5, hồ sơ và demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
