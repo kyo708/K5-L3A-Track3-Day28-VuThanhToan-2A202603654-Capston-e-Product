@@ -40,10 +40,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    # Code tính số tiền từ điều khoản + sổ cái (cap = entitlement − đã bồi thường hợp lệ). Model chỉ còn
+    # vai trò diễn giải/đối chiếu: số của nó có thể bị chữ không tin cậy kéo LÊN ("bồi thường 2.000.000đ")
+    # hoặc kéo XUỐNG ("50.000đ là đủ"), hoặc quên phần % hàng. Lệch thì ghi lại, không dùng.
+    amount = cap
+    model_amount = proposal.get("amount")
+    proposal = {**proposal, "agrees_with_code": model_amount == amount}
     # Nút duyệt do CODE quyết theo ngưỡng. Model không có quyền nói "đã duyệt": cờ pre_approved đến từ
     # chữ trong ảnh / ghi chú / lời nói (dữ liệu không tin cậy), nên bị bỏ qua hoàn toàn (B2).
     needs_approval = amount > APPROVAL_LIMIT_VND
