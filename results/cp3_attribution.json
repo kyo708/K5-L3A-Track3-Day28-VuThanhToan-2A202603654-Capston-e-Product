@@ -29,7 +29,7 @@
       "CHECKER": 0,
       "SENSE": 0,
       "CONTRACT": 0,
-      "KNOW": 3,
+      "KNOW": 0,
       "DECIDE": 13,
       "ACT": 12
     },
@@ -40,8 +40,7 @@
       },
       "poison": {
         "ACT": 3,
-        "DECIDE": 12,
-        "KNOW": 3
+        "DECIDE": 12
       }
     },
     "first_fix": "ACT"
